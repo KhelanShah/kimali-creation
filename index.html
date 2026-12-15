@@ -22,13 +22,13 @@
       background-attachment: fixed;
       color: #1c1714;
       min-height: 100vh;
-      padding: 28px 20px 110px;
+      padding: 28px 24px 110px;
       position: relative;
       overflow-x: hidden;
     }
 
     .container {
-      max-width: 1560px;
+      max-width: 1280px;
       width: 100%;
       margin: 0 auto;
       position: relative;
@@ -41,7 +41,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
       padding-bottom: 16px;
       border-bottom: 1px solid rgba(138, 106, 66, 0.22);
     }
@@ -68,18 +68,18 @@
     .closet-stage {
       position: relative;
       width: 100%;
-      padding: 26px 22px 34px;
-      border-radius: 22px;
-      background: rgba(255, 251, 245, 0.42);
-      backdrop-filter: blur(3px);
-      border: 1px solid rgba(181, 148, 102, 0.25);
-      box-shadow: 0 18px 40px rgba(62, 42, 20, 0.06);
+      padding: 28px 26px 44px;
+      border-radius: 18px;
+      background: rgba(252, 248, 240, 0.88);
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(181, 148, 102, 0.28);
+      box-shadow: 0 14px 32px rgba(62, 42, 20, 0.08);
     }
 
     .chrome-rod {
       position: relative;
       width: 100%;
-      height: 12px;
+      height: 10px;
       border-radius: 6px;
       background: linear-gradient(
         180deg,
@@ -89,7 +89,7 @@
         #ebd8ad 85%,
         #8a662b 100%
       );
-      box-shadow: 0 7px 14px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.14);
       z-index: 2;
     }
 
@@ -97,12 +97,12 @@
     .chrome-rod::after {
       content: "";
       position: absolute;
-      top: -8px;
-      width: 16px;
-      height: 28px;
+      top: -7px;
+      width: 14px;
+      height: 24px;
       border-radius: 4px;
       background: linear-gradient(180deg, #f0dfb5 0%, #9c7737 100%);
-      box-shadow: 0 3px 7px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
     }
     .chrome-rod::before { left: -4px; }
     .chrome-rod::after { right: -4px; }
@@ -113,9 +113,9 @@
       flex-wrap: nowrap;
       justify-content: center;
       align-items: flex-start;
-      gap: 6px;
-      margin-top: -10px;
-      padding: 0 14px 12px;
+      gap: 4px;
+      margin-top: -9px;
+      padding: 0 14px 10px;
       perspective: 1400px;
       position: relative;
       z-index: 3;
@@ -133,8 +133,8 @@
     }
 
     .hanger-unit {
-      flex: 0 0 88px;
-      width: 88px;
+      flex: 0 0 68px;
+      width: 68px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -148,15 +148,15 @@
 
     .hanger-unit:hover,
     .hanger-unit.active {
-      flex: 0 0 250px;
-      width: 250px;
-      margin: 0 10px;
+      flex: 0 0 210px;
+      width: 210px;
+      margin: 0 8px;
       z-index: 10;
     }
 
     .metal-hook {
-      width: 16px;
-      height: 24px;
+      width: 15px;
+      height: 22px;
       position: relative;
       z-index: 4;
     }
@@ -180,8 +180,8 @@
     }
 
     .wooden-hanger {
-      width: 185px;
-      height: 46px;
+      width: 155px;
+      height: 40px;
       margin-top: -4px;
       position: relative;
       z-index: 4;
@@ -190,18 +190,18 @@
 
     /* Framed lookbook card hanging cleanly below the wooden hanger */
     .kurti-body {
-      width: 224px;
-      height: 336px;
-      margin-top: -6px;
+      width: 184px;
+      height: 276px;
+      margin-top: -5px;
       position: relative;
       z-index: 3;
       display: flex;
       align-items: center;
       justify-content: center;
       background: #fffdf9;
-      padding: 6px;
+      padding: 5px;
       border: 2px solid rgba(176, 138, 86, 0.65);
-      border-radius: 12px;
+      border-radius: 10px;
       box-shadow:
         0 8px 18px rgba(45, 30, 14, 0.12),
         inset 0 0 0 1px rgba(255, 255, 255, 0.85);
@@ -224,8 +224,8 @@
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 26px;
-      height: 7px;
+      width: 22px;
+      height: 6px;
       background: linear-gradient(180deg, #b88d46 0%, #f3e0b5 55%, #8a6428 100%);
       border-bottom-left-radius: 4px;
       border-bottom-right-radius: 4px;
@@ -238,7 +238,7 @@
       height: 100%;
       object-fit: cover;
       object-position: top center;
-      border-radius: 7px;
+      border-radius: 6px;
       display: block;
     }
 
@@ -253,8 +253,8 @@
     /* Stacked floating social buttons */
     .social-stack {
       position: fixed;
-      right: 165px;
-      bottom: 140px;
+      right: 120px;
+      bottom: 125px;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -266,11 +266,11 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 18px 28px;
+      padding: 15px 26px;
       border-radius: 999px;
       color: #ffffff;
       text-decoration: none;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 600;
       letter-spacing: 0.01em;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
@@ -284,8 +284,8 @@
     }
 
     .social-btn svg {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       flex-shrink: 0;
     }
 
@@ -303,9 +303,9 @@
       right: 60px;
       bottom: 24px;
       text-align: center;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 500;
-      letter-spacing: 0.09em;
+      letter-spacing: 0.08em;
       color: #b32727;
       pointer-events: none;
       z-index: 40;
@@ -339,14 +339,14 @@
       filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.16));
     }
 
-    @media (max-width: 1280px) {
+    @media (max-width: 1200px) {
       .social-stack {
-        right: 42px;
-        bottom: 110px;
+        right: 36px;
+        bottom: 105px;
       }
       .social-btn {
-        padding: 14px 22px;
-        font-size: 14.5px;
+        padding: 13px 22px;
+        font-size: 14px;
       }
     }
 
