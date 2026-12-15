@@ -22,14 +22,14 @@
       background-attachment: fixed;
       color: #1c1714;
       min-height: 100vh;
-      padding: 36px 20px 120px;
+      padding: 28px 20px 110px;
       position: relative;
       overflow-x: hidden;
     }
 
     .container {
       max-width: 1560px;
-      width: 96%;
+      width: 100%;
       margin: 0 auto;
       position: relative;
       z-index: 2;
@@ -41,14 +41,14 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      margin-bottom: 44px;
-      padding-bottom: 18px;
+      margin-bottom: 36px;
+      padding-bottom: 16px;
       border-bottom: 1px solid rgba(138, 106, 66, 0.22);
     }
 
     .brand-name {
       font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: clamp(32px, 5vw, 48px);
+      font-size: clamp(30px, 4.6vw, 46px);
       font-weight: 700;
       letter-spacing: 0.18em;
       text-transform: uppercase;
@@ -68,7 +68,7 @@
     .closet-stage {
       position: relative;
       width: 100%;
-      padding: 32px 28px 42px;
+      padding: 26px 22px 34px;
       border-radius: 22px;
       background: rgba(255, 251, 245, 0.42);
       backdrop-filter: blur(3px);
@@ -115,7 +115,7 @@
       align-items: flex-start;
       gap: 6px;
       margin-top: -10px;
-      padding: 0 18px 12px;
+      padding: 0 14px 12px;
       perspective: 1400px;
       position: relative;
       z-index: 3;
@@ -254,7 +254,7 @@
     .social-stack {
       position: fixed;
       right: 165px;
-      bottom: 150px;
+      bottom: 140px;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -266,11 +266,11 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 20px 30px;
+      padding: 18px 28px;
       border-radius: 999px;
       color: #ffffff;
       text-decoration: none;
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
       letter-spacing: 0.01em;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
@@ -299,11 +299,11 @@
 
     .bottom-order-note {
       position: fixed;
-      left: 120px;
-      right: 120px;
-      bottom: 22px;
+      left: 60px;
+      right: 60px;
+      bottom: 24px;
       text-align: center;
-      font-size: 18.5px;
+      font-size: 18px;
       font-weight: 500;
       letter-spacing: 0.09em;
       color: #b32727;
@@ -339,25 +339,35 @@
       filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.16));
     }
 
+    @media (max-width: 1280px) {
+      .social-stack {
+        right: 42px;
+        bottom: 110px;
+      }
+      .social-btn {
+        padding: 14px 22px;
+        font-size: 14.5px;
+      }
+    }
+
     @media (max-width: 820px) {
       body {
-        padding: 28px 10px 128px;
+        padding: 24px 10px 128px;
         background-attachment: scroll;
       }
-      .container { width: 98%; }
       .closet-stage { padding: 20px 12px 26px; }
       .rack { justify-content: flex-start; padding: 0 10px 8px; }
       .hanger-unit { flex: 0 0 52px; width: 52px; }
       .hanger-unit:hover, .hanger-unit.active { flex: 0 0 190px; width: 190px; }
       .wooden-hanger { width: 140px; height: 36px; }
       .kurti-body { width: 170px; height: 255px; margin-top: -5px; padding: 4px; }
-      .social-stack { right: 68px; bottom: 125px; }
+      .social-stack { right: 24px; bottom: 110px; }
       .social-btn { padding: 11px 18px; font-size: 13.5px; }
       .bottom-order-note {
-        left: 24px;
-        right: 24px;
-        bottom: 18px;
-        font-size: 11.5px;
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        font-size: 12px;
       }
     }
   </style>
@@ -402,7 +412,7 @@
   </div>
 
   <script>
-    const BACKEND_URL = "    https://script.google.com/macros/s/AKfycbwd9jYS4TbPHmQ866VmqboR6sdvOCIevKZ9psEN_tGipckJGl0r129fUAy17VzZVlhU3w/exec";
+    const BACKEND_URL = "https://script.google.com/macros/s/AKfycbwd9jYS4TbPHmQ866VmqboR6sdvOCIevKZ9psEN_tGipckJGl0r129fUAy17VzZVlhU3w/exec".trim();
     const WHATSAPP_URL = "https://wa.me/919925878796";
     const INSTAGRAM_URL = "https://www.instagram.com/kimali_creation?hvrq=MnVlbTliNDdxeHNp";
     const AUTO_CUTOUT = false;
