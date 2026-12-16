@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+- { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       height: 100%;
@@ -326,25 +326,46 @@
       background: rgba(247, 243, 237, 0.96);
       backdrop-filter: blur(8px);
       z-index: 100;
-      align-items: center;
-      justify-content: center;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
       padding: 20px;
       cursor: pointer;
     }
 
     .modal.open {
       display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal.open.is-zoomed {
+      display: block;
+      text-align: center;
+      padding: 16px;
     }
 
     .modal img {
       max-width: 92vw;
       max-height: 85dvh;
+      width: auto;
+      height: auto;
       object-fit: contain;
       border-radius: 12px;
       border: 3px solid rgba(176, 138, 86, 0.65);
       background: #fffdf9;
       padding: 6px;
       filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.16));
+      cursor: zoom-in;
+      flex-shrink: 0;
+    }
+
+    .modal img.zoomed {
+      max-width: none;
+      max-height: none;
+      width: 165vw;
+      min-width: 760px;
+      height: auto;
+      cursor: zoom-out;
     }
 
     @media (max-width: 1200px) {
@@ -445,6 +466,10 @@
         font-size: 11px;
         letter-spacing: 0.04em;
       }
+      .modal img.zoomed {
+        width: 185vw;
+        min-width: 620px;
+      }
     }
   </style>
 </head>
@@ -536,6 +561,18 @@
 
     whatsappLinkEl.href = WHATSAPP_URL;
     instagramLinkEl.href = INSTAGRAM_URL;
+
+    function resetModalZoom() {
+      modalImgEl.classList.remove("zoomed");
+      modalEl.classList.remove("is-zoomed");
+      modalEl.scrollTop = 0;
+      modalEl.scrollLeft = 0;
+    }
+
+    function closeModal() {
+      resetModalZoom();
+      modalEl.classList.remove("open");
+    }
 
     function processKurtiImage(src, shouldCutout) {
       return new Promise((resolve) => {
@@ -649,6 +686,7 @@
         body.appendChild(img);
 
         unit.addEventListener("click", () => {
+          resetModalZoom();
           modalImgEl.src = img.currentSrc || src;
           modalEl.classList.add("open");
         });
@@ -724,8 +762,26 @@
       }
     }
 
-    modalEl.addEventListener("click", () => {
-      modalEl.classList.remove("open");
+    modalImgEl.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const nowZoomed = modalImgEl.classList.toggle("zoomed");
+      modalEl.classList.toggle("is-zoomed", nowZoomed);
+
+      if (nowZoomed) {
+        requestAnimationFrame(() => {
+          modalEl.scrollLeft = Math.max(0, (modalEl.scrollWidth - modalEl.clientWidth) / 2);
+          modalEl.scrollTop = Math.max(0, (modalEl.scrollHeight - modalEl.clientHeight) / 4);
+        });
+      } else {
+        modalEl.scrollTop = 0;
+        modalEl.scrollLeft = 0;
+      }
+    });
+
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) {
+        closeModal();
+      }
     });
 
     const initialCache = readCachedKurtis();
