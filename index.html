@@ -326,25 +326,40 @@
       background: rgba(247, 243, 237, 0.96);
       backdrop-filter: blur(8px);
       z-index: 100;
-      overflow: auto;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
-      padding: 20px;
       cursor: pointer;
     }
 
     .modal.open {
       display: flex;
       align-items: center;
+    }
+
+    .modal-track {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      height: 100%;
+      width: max-content;
+    }
+
+    .modal-slide {
+      flex: 0 0 100vw;
+      width: 100vw;
+      height: 100%;
+      display: flex;
+      align-items: center;
       justify-content: center;
+      padding: 20px;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
     }
 
-    .modal.open.is-zoomed {
-      display: block;
-      text-align: center;
-      padding: 16px;
-    }
-
-    .modal img {
+    .modal-slide img {
       max-width: 92vw;
       max-height: 85dvh;
       width: auto;
@@ -356,15 +371,11 @@
       padding: 6px;
       filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.16));
       cursor: zoom-in;
-      flex-shrink: 0;
+      transition: transform 0.25s ease;
     }
 
-    .modal img.zoomed {
-      max-width: none;
-      max-height: none;
-      width: 165vw;
-      min-width: 760px;
-      height: auto;
+    .modal-slide img.zoomed {
+      transform: scale(1.65);
       cursor: zoom-out;
     }
 
@@ -466,9 +477,8 @@
         font-size: 11px;
         letter-spacing: 0.04em;
       }
-      .modal img.zoomed {
-        width: 185vw;
-        min-width: 620px;
+      .modal-slide img.zoomed {
+        transform: scale(1.85);
       }
     }
   </style>
@@ -511,7 +521,7 @@
   </div>
 
   <div class="modal" id="modal">
-    <img id="modal-img" alt="Selected Kurti" />
+    <div class="modal-track" id="modal-track"></div>
   </div>
 
   <script>
@@ -555,22 +565,49 @@
 
     const rackEl = document.getElementById("rack");
     const modalEl = document.getElementById("modal");
-    const modalImgEl = document.getElementById("modal-img");
+    const modalTrackEl = document.getElementById("modal-track");
     const whatsappLinkEl = document.getElementById("whatsapp-link");
     const instagramLinkEl = document.getElementById("instagram-link");
 
     whatsappLinkEl.href = WHATSAPP_URL;
     instagramLinkEl.href = INSTAGRAM_URL;
 
-    function resetModalZoom() {
-      modalImgEl.classList.remove("zoomed");
-      modalEl.classList.remove("is-zoomed");
-      modalEl.scrollTop = 0;
-      modalEl.scrollLeft = 0;
+    function clearModalZoom() {
+      modalTrackEl.querySelectorAll("img.zoomed").forEach((img) => {
+        img.classList.remove("zoomed");
+      });
+    }
+
+    function openModalAt(startIndex) {
+      clearModalZoom();
+      modalTrackEl.innerHTML = "";
+
+      displayedImages.forEach((src, idx) => {
+        const slide = document.createElement("div");
+        slide.className = "modal-slide";
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.alt = `Selected Kurti ${idx + 1}`;
+        img.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const wasZoomed = img.classList.contains("zoomed");
+          clearModalZoom();
+          if (!wasZoomed) {
+            img.classList.add("zoomed");
+          }
+        });
+
+        slide.appendChild(img);
+        modalTrackEl.appendChild(slide);
+      });
+
+      modalEl.classList.add("open");
+      modalEl.scrollLeft = startIndex * modalEl.clientWidth;
     }
 
     function closeModal() {
-      resetModalZoom();
+      clearModalZoom();
       modalEl.classList.remove("open");
     }
 
@@ -686,9 +723,7 @@
         body.appendChild(img);
 
         unit.addEventListener("click", () => {
-          resetModalZoom();
-          modalImgEl.src = img.currentSrc || src;
-          modalEl.classList.add("open");
+          openModalAt(idx);
         });
 
         assembly.appendChild(body);
@@ -762,24 +797,12 @@
       }
     }
 
-    modalImgEl.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const nowZoomed = modalImgEl.classList.toggle("zoomed");
-      modalEl.classList.toggle("is-zoomed", nowZoomed);
-
-      if (nowZoomed) {
-        requestAnimationFrame(() => {
-          modalEl.scrollLeft = Math.max(0, (modalEl.scrollWidth - modalEl.clientWidth) / 2);
-          modalEl.scrollTop = Math.max(0, (modalEl.scrollHeight - modalEl.clientHeight) / 4);
-        });
-      } else {
-        modalEl.scrollTop = 0;
-        modalEl.scrollLeft = 0;
-      }
+    modalEl.addEventListener("scroll", () => {
+      clearModalZoom();
     });
 
     modalEl.addEventListener("click", (e) => {
-      if (e.target === modalEl) {
+      if (e.target === modalEl || e.target.classList.contains("modal-slide") || e.target === modalTrackEl) {
         closeModal();
       }
     });
