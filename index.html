@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
-- { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       height: 100%;
@@ -247,6 +247,17 @@
       width: 100%;
     }
 
+    .bottom-order-note {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 15.5px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #b32727;
+      pointer-events: none;
+      flex-shrink: 0;
+    }
+
     .footer-area {
       width: 100%;
       max-width: 1280px;
@@ -308,15 +319,6 @@
 
     .instagram-btn {
       background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-    }
-
-    .bottom-order-note {
-      text-align: center;
-      font-size: 15.5px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      color: #b32727;
-      pointer-events: none;
     }
 
     .modal {
@@ -390,7 +392,7 @@
       }
     }
 
-    /* Mobile-first single-screen layout: kurtis shifted down, socials raised above bottom line */
+    /* Mobile-first single-screen layout: note between rack and buttons */
     @media (max-width: 820px) {
       body {
         padding: 14px 10px calc(14px + env(safe-area-inset-bottom));
@@ -405,7 +407,7 @@
         padding-bottom: 8px;
       }
       .closet-stage {
-        margin-top: 50px;
+        margin-top: 36px;
         padding: 16px 8px 20px;
         border-radius: 14px;
       }
@@ -451,8 +453,13 @@
         width: 14px;
         height: 4px;
       }
+      .bottom-order-note {
+        margin-top: 22px;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+      }
       .footer-area {
-        gap: 75px;
+        gap: 16px;
       }
       .social-stack {
         position: static;
@@ -473,10 +480,6 @@
         min-width: 17px;
         min-height: 17px;
       }
-      .bottom-order-note {
-        font-size: 11px;
-        letter-spacing: 0.04em;
-      }
       .modal-slide img.zoomed {
         transform: scale(1.85);
       }
@@ -493,6 +496,10 @@
     <div class="closet-stage">
       <div class="chrome-rod"></div>
       <div class="rack" id="rack"></div>
+    </div>
+
+    <div class="bottom-order-note">
+      Direct Orders via WhatsApp • New Styles Every Morning
     </div>
   </div>
 
@@ -513,10 +520,6 @@
         </svg>
         <span>Instagram</span>
       </a>
-    </div>
-
-    <div class="bottom-order-note">
-      Direct Orders via WhatsApp • New Styles Every Morning
     </div>
   </div>
 
